@@ -1,16 +1,11 @@
 (ns solutions.day01
   (:require
-    [clojure.string :as str]
     [commons.aoc-core :as aoc-core]))
-
-(defn- input-data->vec
-  [input-data]
-  (str/split-lines input-data))
 
 (defn- solve-for-input
   [input-data]
   (->> input-data
-       (input-data->vec)
+       (aoc-core/input-data->vec)
        (frequencies)
        (sort-by #(val %))
        (take-last 3)

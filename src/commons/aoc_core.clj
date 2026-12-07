@@ -1,5 +1,6 @@
 (ns commons.aoc-core
   (:require
+    [clojure.string :as str]
     [commons.aoc-http :as aoc-http]
     [clojure.java.io :as io]))
 
@@ -28,3 +29,7 @@
     (->> (aoc-http/puzzle-input day)
          (write-puzzle-input day)))
   (cached-puzzle-input day))
+
+(defn input-data->vec
+  [input-data]
+  (str/split-lines input-data))
