@@ -6,11 +6,11 @@
 (def waypoint-pattern
   "roygbv")
 
-(defn find-next-waypoint
+(defn- find-next-waypoint
   [waypoint-color]
   (str/index-of waypoint-pattern waypoint-color))
 
-(defn distance-to-next-waypoint
+(defn- distance-to-next-waypoint
   [waypoint-color current-index]
   (let [next-waypoint-index (find-next-waypoint waypoint-color)
         distance-to-next-waypoint (if (> next-waypoint-index current-index)
@@ -21,8 +21,7 @@
 
 (defn- solve-for-input
   [input-data]
-  (let [clean-data (->> input-data
-                        (str/trim))
+  (let [clean-data (str/trim input-data)
         total-number-of-steps (count clean-data)]
     (loop [total-distance 0
            current-index-in-pattern 0
